@@ -1,116 +1,100 @@
-<div align="center">
+# COLREG / 24 — 3D Köprüüstü Simülatörü
 
-# ⚓ COLREG 24 — 3D Bridge Simulator
+[![Canlı Demo](https://img.shields.io/badge/Canlı_Demo-GitHub_Pages-1565b5?style=for-the-badge)](https://hyper066.github.io/colreg24/)
+[![Tek Dosya HTML](https://img.shields.io/badge/Tek_Dosya-HTML_%2B_WebGL-0c7b72?style=for-the-badge)](#kurulum-ve-çevrimdışı-kullanım)
+[![Dil](https://img.shields.io/badge/Dil-TR_%7C_EN-2d5f94?style=for-the-badge)](#)
+[![Çevrimdışı](https://img.shields.io/badge/Çevrimdışı-100%25_Bağımsız-486073?style=for-the-badge)](#)
 
-**Interactive, zero-dependency 3D WebGL maritime bridge simulator for COLREG Rule 24 towing & pushing operations.**
+**COLREG 1972 (Uluslararası Denizde Çatışmayı Önleme Tüzüğü) Kural 24** başta olmak üzere yedekleme, itme, bordadan çekme, seyir fenerleri (Kural 20–23), gündüz şekilleri (Ek I) ve kısıtlı manevra durumlarını etkileşimli **3D WebGL** ortamında incelemek ve pratik yapmak için geliştirilmiş, **harici bağımlılığı olmayan tek dosyalık (~337 KB)** köprüüstü eğitim simülatörü.
 
-[![Live Demo](https://img.shields.io/badge/Live_Demo-Launch_Simulator-0d6efd?style=for-the-badge&logo=githubpages&logoColor=white)](https://hyper066.github.io/colreg24/)
-[![WebGL](https://img.shields.io/badge/Engine-Pure_WebGL_1.0-990000?style=for-the-badge&logo=webgl&logoColor=white)](#architecture)
-[![Single File](https://img.shields.io/badge/Bundle-Single_HTML_File-e34f26?style=for-the-badge&logo=html5&logoColor=white)](#quick-start)
-[![Offline Ready](https://img.shields.io/badge/Mode-100%25_Offline-2ea44f?style=for-the-badge)](#quick-start)
-[![Languages](https://img.shields.io/badge/UI-EN_%7C_TR-5fb0ff?style=for-the-badge)](#features)
-[![License: MIT](https://img.shields.io/badge/License-MIT-f4c167?style=for-the-badge)](LICENSE)
-
-<br>
-
-> Explore towing astern, pushing ahead, composite units, partly submerged tows, navigation light arcs, Annex I day shapes, and dynamic weather conditions directly in your browser — with zero external libraries or build steps.
-
-</div>
+👉 **Canlı Simülatör:** [https://hyper066.github.io/colreg24/](https://hyper066.github.io/colreg24/)
 
 ---
 
+## Öne Çıkan Özellikler
 
-## 🧭 Supported COLREG Scenarios
+### 1. Operasyon Senaryoları (9 Senaryo)
+Tüm senaryolar, gemi boyu (`≥ 50 m`), yedek boyu (`> 200 m`), yarı batık genişlik (`≥ 25 m`) ve uzunluk (`> 100 m`) eşiklerine göre fenerleri ve gündüz şekillerini anlık olarak günceller.
 
-The simulator models **9 operational scenarios** with real-time threshold detection (vessel length `≥ 50 m`, tow length `> 200 m`, submerged breadth `≥ 25 m`, submerged length `> 100 m`):
+| # | Senaryo | İlgili COLREG Kuralları |
+| :-: | :--- | :--- |
+| 1 | **Çekerek Yedekleme** *(Towing Astern)* | `24(a) · (d) · (e)` |
+| 2 | **Birleşik Tekne** *(Composite Unit)* | `24(b) · 23` |
+| 3 | **İleri İterek** *(Pushing Ahead)* | `24(c) · (d) · (f)(i)` |
+| 4 | **Bordadan Yedek** *(Towing Alongside)* | `24(c) · (d) · (f)(ii)` |
+| 5 | **Yarı Batık Cisim** *(Partly Submerged)* | `24(a) · (d) · (g)` |
+| 6 | **Elverişsiz / Işıksız Cisim** *(Impracticable Tow)* | `24(a) · (d) · (h)` |
+| 7 | **Tehlike Yardımı** *(Distress Assistance)* | `24(i) · 36` |
+| 8 | **Kısıtlı Manevralı Yedek** *(RAM Tow)* | `24(a) · (d) · (e) + 27(b)(d)` |
+| 9 | **Serbest Seyir · Normal Gemi** *(Open Sea)* | `23` |
 
-| # | Scenario | Applicable Rules | Key Visual Signals & Behavior |
-| :-: | :--- | :--- | :--- |
-| **1** | **Towing Astern** | `24(a) · (d) · (e)` | 2 or 3 vertical masthead lights (`> 200 m`), yellow towing light above sternlight, day diamonds, catenary towline physics |
-| **2** | **Composite Unit** | `24(b) · 23` | Rigidly connected pusher + barge treated as a single power-driven vessel |
-| **3** | **Pushing Ahead** | `24(c) · (d) · (f)(i)` | Vertical pair of masthead lights on pusher; forward sidelights on pushed craft |
-| **4** | **Towing Alongside** | `24(c) · (d) · (f)(ii)` | Vertical pair of masthead lights; forward sidelights + sternlight on towed craft/group |
-| **5** | **Partly Submerged Tow** | `24(a) · (d) · (g)` | All-round white lights based on breadth (`≥ 25 m`) & length (`> 100 m`), Dracone exception, aft/fore diamonds |
-| **6** | **Impracticable Tow** | `24(a) · (d) · (h)` | Unlit towed object illuminated via towing vessel's searchlight cone |
-| **7** | **Distress Assistance** | `24(i) · 36` | Non-towing vessel assisting in distress; searchlight directed onto the towline |
-| **8** | **Restricted Manoeuvrability** | `24(a)(d)(e) + 27(b)(d)` | Combined towing lights/shapes with `Red–White–Red` all-round lights & `Ball–Diamond–Ball` day shapes |
-| **9** | **Open Sea · Normal Ship** | `23` | Baseline power-driven vessel underway for comparison |
+### 2. Filo, Barç Dizilimleri ve Halat Fiziği
+* **16 Farklı Gemi & Cisim Modeli:** 6 çeken/iten tekne *(Liman Römorkörü, Okyanus Römorkörü, İtici Römorkör, AHTS, Konteyner/Kuru Yük, Kurtarma Korveti)* ve 10 yedeklenen/itilen gemi *(Konteyner, LNG/LPG, VLCC, Kruvaziyer, Ro-Ro, Dökme Yük, Düz Barç, Çoklu Barç Grubu, Yarı Batık Platform, Dracone Yakıt Barcı)*.
+* **7 Çoklu Barç Dizilimi (`24(f)`):** `2×2`, `2×3`, `3×2`, `3×3`, `1×3`, `1×4` ve kademeli `2×3` dizilimlerinde en dış/en ön borda ve en kıç pupa fener yerleşimi.
+* **Canlı Boyutlandırma & Halat Fiziği:** Özelleştirilebilir boy/en/yükseklik, kıçtan kıça toplam yedek boyu hesabı, zincir eğrisi *(catenary)* halat sehimi/gerilimi ve dümen dönüşünde yedek savrulması *(tow sheer)*.
 
----
+### 3. Kamera, Enstrümanlar ve Taktik Göstergeler
+* **Çoklu Kamera Modları:** 3×3 dış gözlem istasyonları, gemi içi köprüüstü & güverte bakış noktaları, **Yatay 360° Orbit**, ivmeli **Free-Cam** (mobil dokunmatik uçuş pedi dahil) ve **Kural 22 Menzil Testi** (`0,25–7 NM` + `×6` dürbün).
+* **Canlı Gözlem Kartı (`V1 / V2`):** Bakış açınızdan gerçek fiziksel görünürlük (sektör + gövde engel/raycast) filtresiyle görünen fenerler, gündüz şekilleri, kerteriz/mesafe ve halat verileri.
+* **Taktik Katmanlar:** Kural 21 **Fener Sektör Yayları** (`225°`, `112,5°`, `135°`) ve CPA/TCPA risk uyarılı, sürüklenebilir, ölçeklenebilir **Mini Radar** (`H↑` / `N↑`).
 
-## ✨ Key Features
+### 4. Atmosfer, Deniz ve Ortam Motoru
+* **WMO & Denizcilik Standartları:** Douglas (`0–9`) deniz durumu, solugan (`0–4`), Beaufort (`0–12`) rüzgâr ve yönü, WMO 4377 yüzey görüş mesafesi (`< 50 m` – `≥ 50 km`), 12 farklı yağmur/kar/fırtına (`ww`) kodu ve **Kural 20** kısıtlı görüş fener otomasyonu.
+* **24 Saatlik Gün Döngüsü:** Gece, alacakaranlık ve gündüz geçişleri ile canlı saat ve oynat/duraklat kontrolü.
+* **Prosedürel Kıyı ve Trafik:** Boğaz, ada, iskele/sancak kıyısı, tekrarlanabilir kara tohumu *(seed)* ve hareketli çevre trafiği.
 
-### 🚢 Customizable Fleet & Catenary Physics
-* **16 Procedural 3D Vessel Types:**
-  * *Lead Vessels (6):* Harbor Tug, Ocean Rescue Tug, Push Tug, AHTS Support Vessel, Container/Cargo Ship, Rescue Corvette.
-  * *Towed / Pushed Units (10):* Container Ship, LNG/LPG Tanker, VLCC Oil Tanker, Cruise Ship, Ro-Ro Carrier, Bulk Carrier, Flat-deck Barge, Multi-barge Group (**7 formations**: 2×2, 2×3, 3×2, 3×3, 1×3 Tandem, 1×4 Line, 2×3 Staggered), Semi-submerged Platform, Dracone Fuel Barge.
-* **Live Dimensions:** Adjust vessel length, breadth, bridge height, and paid-out towline (`5–380 m`) with instant recalculation of COLREG masthead heights, nominal ranges (`1–6 NM`), and threshold alerts.
-* **Towline & Hydrodynamics:** Real-time catenary sag, tension (`kN`), taut/slack status, vessel speed (`0–20 kt`), and helm-induced tow sheer dynamics.
+### 5. Öğrenme, Sınav ve Serbest Pratik Merkezi
+* **7 Rehberli Ders (27 Adım):** Tıklanabilir adım çubuğu, *"Neye Bakmalı?"* işaret çipleri, 360° Orbit inceleme ve her ders sonunda mini test *(50 m & Kural 22 menzilleri dersi dahil)*.
+* **Sınav & Quiz Modu:** 43 kural sorusu + 3D gece feneri, **gündüz şekli** ve **50 m kıç silyon** soruları; gözlem açı şeridi (`Pruva · İskele · Sancak · Pupa · Orbit`), canlı kronometreli **20 soruluk sınav**, konu bazlı başarı karnesi ve yerel yanlış tekrarı (`localStorage`).
+* **Serbest Pratik ("Ne Görüyorum?"):** Tek tıkla **Rastgele Gece** veya **Rastgele Gündüz Şekli** sahnesi oluşturma ve sahne anlık görüntüsüyle *(snapshot/restore)* önceki ayarlarınıza otomatik geri dönme.
 
-### 🌊 Dynamic Environment & Rule 20 Compliance
-* **24-Hour Day/Night Cycle:** Smooth atmospheric transitions (Night, Twilight, Day) with sun/moon elevation, starfield, clouds, and adjustable time speed (`×1`, `×4`, `×12`).
-* **Sea & Weather Controls:** Douglas sea states (`0–9`), ocean swell (`0–4`), Beaufort wind scale (`0–12`) with directional control, WMO 4377 surface visibility (`40 m` to `≥ 50 km`), and precipitation codes (`ww` rain, snow, thunderstorms with lightning).
-* **Automatic Rule 20 Switching:** Navigation lights automatically activate during daytime whenever visibility drops into restricted conditions or heavy precipitation.
-* **Traffic & Coastlines:** Configurable ambient vessel traffic and procedural environments (Open Sea, Port/Starboard Coast, Strait, Islands) with shore lights at night.
-
-### 📡 Bridge Instruments & Learning Tools
-* **Draggable & Resizable Mini Radar:** Head-Up (`H↑`) and North-Up (`N↑`) modes, `250 m – 4 km` range rings, target vectors, live **CPA / TCPA** readouts, and collision-risk alerts.
-* **3D Light Sectors Overlay:** Projects exact horizontal arcs (`225°`, `112.5°`, `135°`) directly onto the sea surface.
-* **Annex I Day Shapes:** True-scale (`Ø 0.6 m`) balls and diamonds with optional `×2 / ×3` didactic scaling, contrast halo, and approximate recognition range in the HUD.
-* **"What Do I See?" Quiz Mode:** Hides ship hulls at night to display only light patterns, letting cadets identify the scenario before revealing the answer.
-* **Rule 24 (a–i) Archive:** Built-in bilingual (EN/TR) reference drawer with one-click **Open in 3D** transitions.
-* **Export & Mobile Support:** One-click **PNG screenshot** (3D scene + HUD + radar + timestamp), self-contained HTML download, fullscreen mode (`F`), Screen Wake Lock, and touch flight controls.
-
----
-
-## 🎮 Controls & Shortcuts
-
-| Mode / Action | Desktop Controls | Mobile / Touch Controls |
-| :--- | :--- | :--- |
-| **Look / Orbit** | Click & drag on viewport | Single-finger drag (with inertia) |
-| **Zoom** | Mouse wheel | Two-finger pinch |
-| **Reset View** | Double-click canvas | Double-tap canvas |
-| **H-Orbit (`360°`)** | `A` / `D` or `←` / `→` | Horizontal drag |
-| **Free-Cam Flight** | `W` `A` `S` `D` / Arrows · `Space` (Up) · `Shift` (Down) · `Ctrl` (Slow) · `Alt` (Fast) | Enable **Touch Flight Pad** in *Camera* tab |
-| **Onboard Viewpoints** | Click floating 3D vessel/deck labels (Bridge, Wings, Rails, Fore/Aft Deck) | Tap floating 3D labels |
-| **Fullscreen** | `F` key or toolbar button | Toolbar fullscreen button |
+### 6. Çevrimdışı Paylaşım ve Dışa Aktarım
+* **Bağlantı & QR Kod:** Senaryo, gemiler, hava, saat, kara tohumu ve göstergeleri sıkıştırılmış URL hash'ine ve tam ekran/PNG **QR koda** kodlar.
+* **A4 PDF Ders Notu / Sınav Sayfası:** Gömülü **Liberation Sans** TrueType Türkçe fontlarıyla tamamen çevrimdışı A4 PDF üretimi (3D görüntü, fener/şekil listesi, boyutlar, koşullar, kural metni, not satırları ve QR kod).
+* **PNG & Çevrimdışı HTML İndir:** Anlık sahne/radar ekran görüntüsü (`.png`) ve tek tıkla temiz bağımsız `.html` kopyası indirme.
 
 ---
 
-## 🏗️ Architecture
+## Klavye ve Fare Kısayolları
 
-Everything — custom WebGL shaders, procedural 3D geometry builders, catenary physics, COLREG lighting logic, and the 2D HUD — lives inside a single self-contained `index.html` file with **zero dependencies**.
-
-```mermaid
-flowchart LR
-    UI["Control Panel & HUD<br/>(HTML5 / CSS3 / 2D Canvas)"] --> State["Simulation State<br/>(Scenarios, Fleet, Weather)"]
-    State --> Rules["COLREG Rule Engine<br/>(Rule 20, 23, 24, 27, Annex I)"]
-    State --> Physics["Motion & Tow Physics<br/>(Catenary, Sheer, Waves)"]
-    Rules --> Mesh["Procedural 3D Builder<br/>(Hulls, Cabins, Masts, Shapes)"]
-    Physics --> GL["Custom WebGL 1.0 Renderer<br/>(Sky, Ocean, Ships, Lights, Smoke)"]
-    Mesh --> GL
-    Physics --> Radar["Mini Radar & Live HUD<br/>(CPA/TCPA, Sectors, Raycast Visibility)"]
-```
-
----
-
-## 🚀 Quick Start
-
-* **Online:** Open the live app directly at **[https://hyper066.github.io/colreg24/](https://hyper066.github.io/colreg24/)**
-* **Offline:** Clone the repository or download `index.html` (also available via the **Download HTML** button in the simulator footer) and open it in any modern WebGL-enabled browser.
-
-```bash
-git clone [https://github.com/HyPer066/colreg24.git](https://github.com/HyPer066/colreg24.git)
-cd colreg24
-# Open index.html directly in your browser — no server or npm install required
-```
+| Kısayol | İşlev |
+| :--- | :--- |
+| **Sürükle** | Kamerayı çevir / Orbit modunda 360° dön |
+| **Fare Tekerleği / İki Parmak** | Yakınlaştır / uzaklaştır (zoom) |
+| **Çift Tık** | Kamera bakış açısını ve yakınlaştırmayı sıfırla |
+| `A` / `D` veya `←` / `→` | Orbit & Menzil Testinde yatay dönüş; Free-Cam'de sola/sağa hareket |
+| `W` / `S` veya `↑` / `↓` | Free-Cam modunda ileri/geri uçuş |
+| `Space` / `Shift` | Free-Cam modunda yüksel / alçal |
+| `Ctrl` / `Alt` | Free-Cam hassas (yavaş) / hızlı uçuş |
+| `F` | Tam ekran aç / kapat |
+| `1` – `4` | Quiz modunda şık seçimi |
+| `Enter` | Quiz modunda sonraki soruya geçiş |
 
 ---
 
-## ⚠️ Disclaimer
+## Kurulum ve Çevrimdışı Kullanım
 
-This project is built strictly for **maritime education, training, and visualization**. It is not certified and must not be used for real-world marine navigation.
+Simülatör herhangi bir sunucu, derleme aracı veya internet bağlantısı gerektirmez:
 
-## 📄 License
+1. Tarayıcıda doğrudan açmak için: **[hyper066.github.io/colreg24](https://hyper066.github.io/colreg24/)**
+2. Çevrimdışı kullanmak için depodaki **`index.html`** dosyasını (veya uygulama alt çubuğundaki **HTML indir** bağlantısını) indirip herhangi bir modern WebGL destekli tarayıcıda açmanız yeterlidir.
 
-Distributed under the **MIT License**. See [`LICENSE`](LICENSE) for more information.
+---
+
+## English Overview
+
+**COLREG / 24 Bridge Simulator** is a self-contained, zero-dependency, offline **3D WebGL** training simulator (~337 KB single HTML file) focused on **COLREG 1972 Rule 24** (towing, pushing, composite units, partly submerged and impracticable tows, distress assistance) alongside Rules 20–36.
+
+* **9 towing/pushing & underway scenarios** with automatic 50 m, 100 m, 25 m, and 200 m COLREG light/shape thresholds.
+* **16 vessel types**, 7 multi-barge formations, dynamic catenary towline physics, and bow/propeller wake shaders.
+* **Bridge instruments:** 3×3 external views, onboard bridge/deck viewpoints, Rule 22 Range Test (`0.25–7 NM`), Rule 21 Light Sector arcs, draggable CPA/TCPA Mini Radar, and raycast-verified Live Observation HUD.
+* **Learning & Exam center:** 7 guided 3D tutorials (27 steps), timed 20-question exam with topic breakdown, 3D night-light & day-shape recognition quizzes, and local mistake tracking.
+* **Offline export & sharing:** Compact URL & QR code sharing, PNG capture, and offline A4 PDF lesson/quiz sheets with embedded TrueType fonts.
+
+---
+
+## Uyarı / Disclaimer
+
+Bu uygulama yalnızca **denizcilik eğitimi ve görsel çalışma** amaçlıdır; resmî COLREG metni yerine geçmez ve gerçek seyir/manevra kararlarında kullanılamaz.
+
+*For maritime training and study purposes only; not an official COLREG text and not for operational navigation.*
