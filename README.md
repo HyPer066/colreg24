@@ -19,34 +19,6 @@
 
 ---
 
-## 📸 Visual Preview
-
-> *Tip: Screenshots below can be captured directly inside the simulator via **Share → 📷 Save PNG**.*
-
-<table>
-  <tr>
-    <td align="center" width="50%">
-      <img src="screenshots/towing-day.png" alt="Towing Astern - Daylight 3D View" width="100%"/>
-      <br><sub><b>Daylight Towing Operation</b> — Procedural 3D vessels, wakes & catenary towline</sub>
-    </td>
-    <td align="center" width="50%">
-      <img src="screenshots/night-radar.png" alt="Night Navigation Lights and Mini Radar" width="100%"/>
-      <br><sub><b>Night Mode & Mini Radar</b> — CIE navigation lights, water reflections & CPA/TCPA tracking</sub>
-    </td>
-  </tr>
-  <tr>
-    <td align="center" width="50%">
-      <img src="screenshots/light-sectors.png" alt="Top-Down Light Sectors Overlay" width="100%"/>
-      <br><sub><b>Light Sector Visualization</b> — 225° masthead, 112.5° sidelights & 135° stern/towing arcs</sub>
-    </td>
-    <td align="center" width="50%">
-      <img src="screenshots/weather-fog.png" alt="Restricted Visibility and Storm Conditions" width="100%"/>
-      <br><sub><b>Dynamic Weather & Rule 20</b> — WMO visibility fog, precipitation & automatic light switching</sub>
-    </td>
-  </tr>
-</table>
-
----
 
 ## 🧭 Supported COLREG Scenarios
 
