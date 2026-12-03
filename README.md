@@ -153,12 +153,12 @@ Press **`R`** (or click **Rules & Ref.**) to open the 3-tab reference centre:
 
 ### Use Online
 Open directly via GitHub Pages:
-👉 **[https://hyper066.github.io/colreg24/](https://hyper066.github.io/colreg24/)**
+👉 **[[https://oakbulut-dev.github.io/colreg24/]](https://oakbulut-dev.github.io/colreg24/)**
 
 ### Use 100% Offline
 Download `index.html` (or click **Download HTML** in the simulator footer to save `colreg24-v1_2_0.html`) and open it directly in any modern WebGL-capable browser—no build step, local server, or internet connection required.
 
-    git clone https://github.com/HyPer066/colreg24.git
+    git clone https://github.com/oakbulut-dev/colreg24.git
     cd colreg24
     # Open index.html directly in your browser
 
